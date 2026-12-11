@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Панель менеджера — Мужская парикмахерская № 1</title>
+    <link rel="stylesheet" href="./fonts.css" />
+    <style>
+      :root {
+        --bg: #141210;
+        --surface: #1e1a16;
+        --ink: #f0e9de;
+        --ink-soft: #b8aea2;
+        --ink-muted: #82786d;
+        --brass: #c49a6c;
+        --brass-bright: #d6ae80;
+        --hairline: rgba(240, 233, 222, 0.12);
+        --brass-dim: rgba(196, 154, 108, 0.3);
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "Inter", -apple-system, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .pin-screen {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .pin-card {
+        width: 100%;
+        max-width: 380px;
+        background: var(--surface);
+        border: 1px solid var(--brass-dim);
+        padding: 32px;
+      }
+      .pin-card h1 {
+        margin: 0 0 8px;
+        font-family: var(--serif);
+        font-size: 26px;
+        font-weight: 400;
+      }
+      .pin-card p { margin: 0 0 20px; color: var(--ink-soft); }
+      .input, select {
+        width: 100%;
+        padding: 10px 12px;
+        background: var(--bg);
+        border: 1px solid var(--hairline);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 14px;
+        border-radius: 2px;
+      }
+      .input:focus, select:focus { outline: none; border-color: var(--brass); }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 2px;
+        border: 1px solid var(--brass);
+        background: var(--brass);
+        color: #141210;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .btn:hover { background: var(--brass-bright); }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--hairline);
+      }
+      .btn-ghost:hover { border-color: var(--brass); color: var(--brass); background: transparent; }
+      .btn-danger {
+        background: transparent;
+        color: #e4948a;
+        border-color: rgba(228, 148, 138, 0.35);
+      }
+      .err { color: #e4948a; margin-top: 10px; font-size: 13px; }
+      .admin-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--hairline);
+        margin-bottom: 24px;
+      }
+      .topbar h1 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 400; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+      .tab {
+        padding: 9px 16px;
+        background: transparent;
+        border: 1px solid var(--hairline);
+        color: var(--ink-soft);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .tab.is-active { background: var(--brass); border-color: var(--brass); color: #141210; font-weight: 600; }
+      .panel { display: none; }
+      .panel.is-active { display: block; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .grid-form {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr auto;
+        gap: 10px;
+        align-items: end;
+      }
+      .service-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr 120px 110px auto;
+        gap: 10px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .muted { color: var(--ink-muted); font-size: 12px; }
+      @media (max-width: 760px) {
+        .grid-form, .service-row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="pinScreen" class="pin-screen">
+      <div class="pin-card">
+        <h1>Панель менеджера</h1>
+        <p>Мужская парикмахерская № 1 · Муром</p>
+        <form id="pinForm">
+          <input id="pinInput" type="password" inputmode="numeric" class="input" placeholder="Введите PIN-код (1234)" required />
+          <div style="margin-top: 12px; display: flex; gap: 10px;">
+            <button type="submit" class="btn" style="flex: 1;">Войти</button>
+            <a href="./index.html" class="btn btn-ghost">На сайт</a>
+          </div>
+          <div id="pinErr" class="err" hidden>Неверный PIN-код</div>
+        </form>
+      </div>
+    </section>
+
+    <main id="adminApp" class="admin-wrap" hidden>
+      <div class="topbar">
+        <div>
+          <h1>Панель менеджера · Мужская № 1</h1>
+          <div class="muted">г. Муром, ул. Московская, 37А · синхронизация с api.php и localStorage</div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a href="./index.html" class="btn btn-ghost">Открыть сайт</a>
+          <button id="logoutBtn" type="button" class="btn btn-ghost">Выйти</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab is-active" data-tab="orders">Заявки</button>
+        <button type="button" class="tab" data-tab="menu">Прейскурант</button>
+        <button type="button" class="tab" data-tab="bot">Telegram-уведомления</button>
+      </div>
+
+      <section id="tab-orders" class="panel is-active">
+        <div id="ordersList"></div>
+      </section>
+
+      <section id="tab-menu" class="panel">
+        <div class="card">
+          <div style="margin-bottom: 12px; font-weight: 500;">Добавить услугу</div>
+          <form id="addServiceForm" class="grid-form">
+            <input id="newName" class="input" placeholder="Название услуги" required />
+            <select id="newCat">
+              <option value="haircuts">Стрижки</option>
+              <option value="beard">Борода и комплексы</option>
+              <option value="styling">Укладка и уход</option>
+            </select>
+            <input id="newPrice" type="number" min="0" class="input" placeholder="Цена (пусто = по запросу)" />
+            <button type="submit" class="btn">Добавить</button>
+          </form>
+        </div>
+        <div class="card">
+          <div id="menuEditor"></div>
+        </div>
+      </section>
+
+      <section id="tab-bot" class="panel">
+        <div class="card" style="max-width: 520px;">
+          <form id="botForm" style="display: flex; flex-direction: column; gap: 12px;">
+            <label>Bot Token <input id="botToken" class="input" placeholder="123456:ABC..." /></label>
+            <label>Chat ID <input id="botChatId" class="input" placeholder="123456789" /></label>
+            <button type="submit" class="btn">Сохранить настройки</button>
+            <div id="botSaved" class="muted" hidden>Сохранено</div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>
